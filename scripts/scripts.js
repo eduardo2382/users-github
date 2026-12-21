@@ -10,10 +10,7 @@ searchBtn.onclick = () => searchUser()
 function checkUser(){
     let username = searchText.value.trim()
 
-    if(username.length){
-        searchText.value = ''
-        return username
-    }
+    if(username.length) return username
 
     return false
 }
@@ -24,10 +21,8 @@ async function searchUser(){
     if(userName){
         try{
             let user = await getUserOnGithub(userName)
-            console.log(user)
-
+            
             renderUserData(user)
-
         } catch(error){
             renderError(error)
         }
@@ -72,7 +67,7 @@ async function renderUserData(userGithub){
 
     document.querySelector('.image-profile').setAttribute('src', userGithub.avatar_url)
 
-    document.querySelector('.name').innerText = userGithub.name
+    document.querySelector('.name').innerText = userGithub.name || userGithub.login
 
     document.querySelector('.username').innerText = userGithub.login
 
@@ -80,14 +75,14 @@ async function renderUserData(userGithub){
 
     document.querySelector('.following').innerText = userGithub.following
 
-    document.querySelector('.address').innerText = userGithub.location
+    document.querySelector('.address').innerText = userGithub.location || "Não informado"
 
     document.querySelector('.repositories-number').innerText = userGithub.public_repos
 }
 
 function renderError(error){
     profile.style.display = 'none'
-    message.style.display = 'block'
+    message.style.display = 'flex'
     message.innerText = `Erro ao buscar usuario: ${error.message}`
 }
 

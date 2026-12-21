@@ -1,13 +1,13 @@
 const message = document.querySelector('.message')
 const profile = document.querySelector('.profile')
+const searchText = document.querySelector('.search-text')
+const searchBtn = document.querySelector('.search-btn')
 
 //Eventos
-document.querySelector('.search-btn').onclick = () => searchUser()
+searchBtn.onclick = () => searchUser()
 
 // Métodos
-
 function checkUser(){
-    let searchText = document.querySelector('.search-text')
     let username = searchText.value.trim()
 
     if(username.length){

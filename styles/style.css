@@ -33,8 +33,7 @@ body{
 
     display: flex;
 
-
-    background-color: var(--main-bg);;
+    background-color: var(--main-bg);
 
     border-radius: 5px;
 
@@ -43,7 +42,7 @@ body{
 
 .search-text{
     width: 90%;
-    background-color: var(--bg-main);
+    background-color: var(--main-bg);
 
     border: none;
 

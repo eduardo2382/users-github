@@ -2,22 +2,22 @@
 
 Buscador de usuários do github usando a api pública do próprio github.
 
-![Prévia do projeto](preview.png)
+![Interface com o usuário buscado](assets/images/image_01.png)
 
-🔗 **Demo:** [https://eduardo2382.github.io/NOME-DO-REPOSITORIO](https://eduardo2382.github.io/NOME-DO-REPOSITORIO)
+
+🔗 **Demo:** [https://eduardo2382.github.io/users-github](https://eduardo2382.github.io/users-github)
+
 
 ## ✨ Funcionalidades
 
-- Contagem no formato `HH:MM:SS`
-- Botão **Iniciar** para começar a contagem
-- Botão **Pausar** para interromper o tempo
-- Interface escura com fonte estilo display digital
+- Buscar usuário do github usando seu nome de usuário
+- Mostra informações como nome, nome de usuario, numero de seguidores e seguindo e quantidade de repositórios públicos do usuário
 
 ## 🛠️ Tecnologias
 
 - **HTML5** – estrutura da página
 - **CSS3** – estilização e layout
-- **JavaScript (ES6)** – lógica do cronômetro
+- **JavaScript (ES6)** – lógica do site e busca da api
 
 ## 🚀 Como executar
 
@@ -25,10 +25,10 @@ Não precisa instalar nada. Basta:
 
 ```bash
 # Clone o repositório
-git clone https://github.com/eduardo2382/NOME-DO-REPOSITORIO.git
+git clone https://github.com/eduardo2382/users-github.git
 
 # Entre na pasta
-cd NOME-DO-REPOSITORIO
+cd users-github
 ```
 
 Depois, abra o arquivo `index.html` no navegador (dois cliques nele já funciona).
@@ -37,18 +37,15 @@ Depois, abra o arquivo `index.html` no navegador (dois cliques nele já funciona
 
 ```
 ├── index.html
-├── style.css
-├── script.js
-└── preview.png
+├── styles/style.css
+├── scripts/scripts.js
+└── assets/images/image_01.png
 ```
-
-> Ajuste os nomes dos arquivos conforme a estrutura real do seu projeto.
 
 ## 🗺️ Próximos passos
 
-- ⬜ Refatorar a estilização utilizando **Tailwind CSS**
-- ⬜ Adicionar botão de **Zerar/Reiniciar**
-- ⬜ Melhorar a responsividade para telas menores
+- ⬜ Adicionar cache para diminuir as requisicoes na api
+- ⬜ Refatorar a estilização com **tailwind**
 
 ## 👨‍💻 Autor
 

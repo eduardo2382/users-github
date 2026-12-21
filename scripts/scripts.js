@@ -1,10 +1,30 @@
 const message = document.querySelector('.message')
 const profile = document.querySelector('.profile')
 const searchText = document.querySelector('.search-text')
-const searchBtn = document.querySelector('.search-btn')
+const searchForm = document.querySelector('.form-search')
 
 //Eventos
-searchBtn.onclick = () => searchUser()
+searchForm.addEventListener('submit', async (e)=>{
+    e.preventDefault()
+
+    let userName = checkUser()
+
+    if(userName){
+        try{
+            let user = await getUserOnGithub(userName)
+
+            searchText.value = ''
+            
+            renderUserData(user)
+        } catch(error){
+            renderError(error)
+        }
+
+        return;
+    }
+
+    renderError(new Error("Campo vazio! "))
+})
 
 // Métodos
 function checkUser(){
@@ -13,20 +33,6 @@ function checkUser(){
     if(username.length) return username
 
     return false
-}
-
-async function searchUser(){
-    let userName = checkUser()
-
-    if(userName){
-        try{
-            let user = await getUserOnGithub(userName)
-            
-            renderUserData(user)
-        } catch(error){
-            renderError(error)
-        }
-    }
 }
 
 async function getUserOnGithub(username){

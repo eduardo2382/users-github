@@ -31,13 +31,16 @@ body{
     width: 80vw;
     max-width: 400px;
 
-    display: flex;
-
     background-color: var(--main-bg);
 
     border-radius: 5px;
 
     margin-bottom: 15px;
+}
+
+.form-search{
+    display: flex;
+
 }
 
 .search-text{

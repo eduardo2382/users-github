@@ -44,7 +44,7 @@ Depois, abra o arquivo `index.html` no navegador (dois cliques nele já funciona
 
 ## 🗺️ Próximos passos
 
-- ⬜ Adicionar cache para diminuir as requisicoes na api
+- [x] Adicionar cache para diminuir as requisicoes na api
 - ⬜ Refatorar a estilização com **tailwind**
 
 ## 👨‍💻 Autor

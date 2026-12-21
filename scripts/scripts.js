@@ -3,6 +3,8 @@ const profile = document.querySelector('.profile')
 const searchText = document.querySelector('.search-text')
 const searchForm = document.querySelector('.form-search')
 
+const cache = new Map()
+
 //Eventos
 searchForm.addEventListener('submit', async (e)=>{
     e.preventDefault()
@@ -10,6 +12,8 @@ searchForm.addEventListener('submit', async (e)=>{
     let userName = checkUser()
 
     if(userName){
+        showMessage("Buscando usuário...")
+
         try{
             let user = await getUserOnGithub(userName)
 
@@ -17,13 +21,13 @@ searchForm.addEventListener('submit', async (e)=>{
             
             renderUserData(user)
         } catch(error){
-            renderError(error)
+            showMessage(`Erro ao buscar usuário: ${error.message}`)
         }
 
         return;
     }
 
-    renderError(new Error("Campo vazio! "))
+    showMessage("Digite um nome de usuário.")
 })
 
 // Métodos
@@ -36,8 +40,12 @@ function checkUser(){
 }
 
 async function getUserOnGithub(username){
+    let key = username.toLowerCase()
+
+    if(cache.has(key)) return cache.get(key)
+
     try{
-        let response = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`)
+        let response = await fetch(`https://api.github.com/users/${encodeURIComponent(key)}`)
         
         if(!response.ok){
             if(response.status === 404) throw new Error("Usuário não encontrado.")
@@ -60,6 +68,8 @@ async function getUserOnGithub(username){
 
         let user = await response.json()
 
+        cache.set(key, user)
+
         return user
     } catch(error){
         if(error instanceof TypeError) throw new Error("Falha de conexão. Verifique sua internet.")
@@ -71,11 +81,13 @@ async function renderUserData(userGithub){
     message.style.display = 'none'
     profile.style.display = 'block'
 
-    document.querySelector('.image-profile').setAttribute('src', userGithub.avatar_url)
+    let img = document.querySelector('.image-profile')
+    img.src = userGithub.avatar_url
+    img.alt = `Foto de perfil de ${userGithub.login}`
 
     document.querySelector('.name').innerText = userGithub.name || userGithub.login
 
-    document.querySelector('.username').innerText = userGithub.login
+    document.querySelector('.username').innerText = `@${userGithub.login}`
 
     document.querySelector('.followers').innerText = userGithub.followers
 
@@ -86,9 +98,9 @@ async function renderUserData(userGithub){
     document.querySelector('.repositories-number').innerText = userGithub.public_repos
 }
 
-function renderError(error){
+function showMessage(text){
     profile.style.display = 'none'
     message.style.display = 'flex'
-    message.innerText = `Erro ao buscar usuario: ${error.message}`
+    message.innerText = text
 }
 
